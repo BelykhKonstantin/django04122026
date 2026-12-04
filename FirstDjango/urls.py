@@ -19,6 +19,13 @@ from django.urls import path
 from MainApp import views
 
 
+
+
+
 urlpatterns = [
-    path("", views.home)
+    path("", views.home),
+    path("about", views.aboutauthor),    
+    path("items/<int:i>", views.oneitem),
+    path("items", views.itemlist)          
 ]
+
