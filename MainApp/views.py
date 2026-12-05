@@ -1,6 +1,8 @@
 from django.http import HttpResponse
 from django.shortcuts import render
 from django.http import HttpResponse
+from MainApp.models import Item
+from django.core.exceptions import ObjectDoesNotExist
 
 # Create your views here.
 
@@ -54,14 +56,23 @@ def item_list(request):
     # text +=  """<a href="/"><i>Главная </i></a>"""
     # return HttpResponse(text)
     # # return HttpResponse(f"Вот оно: {i}")    
-    context = {"items": items}
+    # context = {"items": items}
+    items_db = Item.objects.all()
+    context = {"items": items_db}
     return render(request, "items_list.html", context )
 
 
 def one_item(request, item_id):
-    for item in items:
-        if item["id"] == item_id:
-            context = {"item": item}
-            return render(request, "item_page.html", context)
-    return render(request, "error.html", {'errors': [f"Товар с id={item_id} не найден!"]})
-    # return HttpResponse(f"Вот оно: {item_id}")
+    # for item in items:
+    #     if item["id"] == item_id:
+    #         context = {"item": item}
+    #         return render(request, "item_page.html", context)
+    # return render(request, "error.html", {'errors': [f"Товар с id={item_id} не найден!"]})
+    # # return HttpResponse(f"Вот оно: {item_id}")
+    try:
+        one_item = Item.objects.get(id=item_id)
+    except ObjectDoesNotExist: 
+        return render(request, "error.html", {'errors': [f"Товар с id={item_id} не найден!"]})
+    else:
+        context = {"item": one_item}
+        return render(request, "item_page.html", context)

@@ -12,7 +12,7 @@
     <h1>"Каталог товаров"</h1>
     <ol>
         {% for item in items %}
-            <li><a href="/items/{{item.id}}"> {{item.name}} </a></li>  
+            <li><a href="/items/{{item.id}}"> {{item.name}} - {{item.brand}} - {{item.count}} шт. </a></li>  
         {% endfor %}
         
        {% comment %} <p><strong>Товар №{item['id']}</strong> - <a href="/items/{item['id']}"> <i>{item['name']}</i></a></p>  {% endcomment %}
