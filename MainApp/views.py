@@ -28,7 +28,7 @@ def home(request):
     """
     return HttpResponse(text)
 
-def aboutauthor(request):
+def about_author(request):
     print(type(request))
     print(vars(request))
 
@@ -48,7 +48,7 @@ def aboutauthor(request):
             """
     return HttpResponse(text)
 
-def itemlist(request):
+def item_list(request):
     print(type(request))
     print(vars(request))
     text = """
@@ -63,16 +63,16 @@ def itemlist(request):
     return HttpResponse(text)
     # return HttpResponse(f"Вот оно: {i}")    
 
-def oneitem(request,i):
+def one_item(request,item_id):
     print(type(request))
     print(vars(request))
     text = """
             <h1>"Карточка товара"</h1>
     """
     for item in items:
-        if item["id"] == i:
+        if item["id"] == item_id:
             text +=  f"""<p>Товар с id = {item["id"]} - {item["name"]}</p>     """  
             return HttpResponse(text + """<a href = "/items"> Перейти к каталогу товаров </a>""" )
-    text += f'<p class: redtext>Товар с id={i} - не найден</p>'
+    text += f'<p class: redtext>Товар с id={item_id} - не найден</p>'
     return HttpResponse( text + """<a href = "/items"> Перейти к каталогу товаров </a>""" ) 
-    # return HttpResponse(f"Вот оно: {i}")
+    # return HttpResponse(f"Вот оно: {item_id}")
