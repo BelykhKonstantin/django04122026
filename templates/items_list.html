@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <header>
+        / <a href="/"> Home</a> / <a href="/about"> about </a> / <a href="/items"> items </a>
+    </header>
+    <h1>"Каталог товаров"</h1>
+    <ol>
+        {% for item in items %}
+            <li><a href="/items/{{item.id}}"> {{item.name}} </a></li>  
+        {% endfor %}
+        
+       {% comment %} <p><strong>Товар №{item['id']}</strong> - <a href="/items/{item['id']}"> <i>{item['name']}</i></a></p>  {% endcomment %}
+
+    <a href="/"><i>Главная </i></a>
+    </ol>
+</body>
+</html>

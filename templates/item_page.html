@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <header>
+        / <a href="/"> Home</a> / <a href="/about"> about </a> / <a href="/items"> items </a>
+    </header>
+    <h1>"Карточка товара"</h1>
+    {% if item.quantity == 0 %}
+        Товар {{item.name}} отсуствует
+    {% else %}
+        Название: {{item.name}} <br>
+        Количество: {{item.quantity}}
+    {% endif %}
+
+
+
+</body>
+</html>
