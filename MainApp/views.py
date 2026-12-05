@@ -57,6 +57,7 @@ def item_list(request):
     # return HttpResponse(text)
     # # return HttpResponse(f"Вот оно: {i}")    
     # context = {"items": items}
+    #
     items_db = Item.objects.all()
     context = {"items": items_db}
     return render(request, "items_list.html", context )
