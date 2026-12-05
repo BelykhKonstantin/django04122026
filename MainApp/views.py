@@ -18,15 +18,22 @@ items = [
    {"id": 5, "name": "Кепка"}
 ]
 def home(request):
-    print(type(request))
-    print(vars(request))       
-    text = f"""
-        <h1>"Изучаем django"</h1>
-        <strong>Автор</strong>: <a href="/about"><i>{user_info["Фамилия"]} {user_info["Имя"][0]}. {user_info["Отчество"][0]}.</i></a>
-        <p>
-        <a href = "/items"> <i>Перейти к каталогу товаров</i> </a>
-    """
-    return HttpResponse(text)
+    # print(type(request))
+    # print(vars(request))       
+    # text = f"""
+    #     <h1>"Изучаем django"</h1>
+    #     <strong>Автор</strong>: <a href="/about"><i>{user_info["Фамилия"]} {user_info["Имя"][0]}. {user_info["Отчество"][0]}.</i></a>
+    #     <p>
+    #     <a href = "/items"> <i>Перейти к каталогу товаров</i> </a>
+    # """
+    # return HttpResponse(text)
+
+    context = {
+        "name": "Иванов Иван Иванович",
+        "email": "my_mail@mail.ru"
+    }
+
+    return render(request, "index.html", context = context)
 
 def about_author(request):
     print(type(request))
