@@ -1,16 +1,13 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    <header>
-        / <a href="/"> Home</a> / <a href="/about"> about </a> / <a href="/items"> items </a>
-    </header>
+
+{% extends 'base.html' %}
+
+{%block title%}
+    One Item
+{% endblock %}
+
+{% block content %}
     <h1>"Карточка товара"</h1>
-        Название: {{item.name}} <br>
+        Название: {{item.name | upper}} <br>
         Бренд: {{item.brand}} <br>
     {% if item.count == 0 %}
         Количество: <span style="color: red; font-weight: bold;">товара нет на складе</span>
@@ -19,8 +16,4 @@
         Количество: {{item.count}}
         
     {% endif %}
-
-
-
-</body>
-</html>
+{% endblock %}

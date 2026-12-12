@@ -23,9 +23,9 @@ from MainApp import views
 
 
 urlpatterns = [
-    path("", views.home),
-    path("about", views.about_author),    
-    path("items/<int:item_id>", views.one_item),
-    path("items", views.item_list)          
+    path("", views.home, name ="home"),
+    path("about", views.about_author, name ="about-author"),    
+    path("items/<int:item_id>", views.one_item, name ="one-item"),
+    path("items", views.item_list, name ="item-list")          
 ]
 

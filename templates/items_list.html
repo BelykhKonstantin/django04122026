@@ -1,30 +1,23 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <style>
-        .boxed {
-            border: 1px solid blue;
-            padding: 20px;
-            display: inline-block;
-            gap: 50px;
-        }
-    </style>
-</head>
-<body>
-    <header>
-        / <a href="/"> Home</a> / <a href="/about"> about </a> / <a href="/items"> items </a>
-    </header>
+
+{% extends 'base.html' %}
+
+{%block title%}
+    Item List
+{% endblock %}
+
+{% block style %}
+    {# Это общая css для всех страниц #}
+    .boxed {
+        border: 1px solid blue;
+        padding: 20px;
+        display: inline-block;
+        gap: 50px;
+    }
+{% endblock %}
+
+{% block content %}
     <h1>"Каталог товаров"</h1>
-    {% comment %} <ol>
-        {% for item in items %}
-            <li><a href="/items/{{item.id}}"> {{item.name}} - {{item.brand}} - {{item.count}} шт. </a></li>  
-        {% endfor %}
-        
-    <a href="/"><i>Главная </i></a>
-    </ol> {% endcomment %}
+
     {% for item in items %}
     <div class= "boxed">
         <a href="/items/{{item.id}}"> {{item.name}} - {{item.brand}} - {{item.count}} шт. </a>
@@ -32,5 +25,4 @@
         <p>Описание товара: {{item.description}}  </p>
     </div>
     {% endfor %}
-</body>
-</html>
+{% endblock %}
