@@ -1,5 +1,8 @@
 <!DOCTYPE html>
 <html lang="en">
+
+{% load static %}
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,11 +11,10 @@
             Document
         {% endblock %}
     </title>
-    <style>
         {% block style %}
             {# Это общая css для всех страниц #}
+            <link rel="stylesheet" href="{% static "css/style.css" %}">
         {% endblock %}
-        </style>
 </head>
 <body>
 {% include "header.html"%}
@@ -20,7 +22,7 @@
     {#  Содержимое этого блока уникально на каждой странице #}
     {% block content %}
     {% endblock %}
-</main>
+</main>                         
 {% include "footer.html"%}
 </body>
 </html>

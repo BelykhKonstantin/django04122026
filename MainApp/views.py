@@ -64,10 +64,7 @@ def item_list(request):
     # context = {"items": items}
     #
     items_db = Item.objects.all()
-    print(items_db)
-    print(items_db.values_list())
     context = {"items": items_db}
-    print(context)
     return render(request, "items_list.html", context )
 
 
@@ -80,8 +77,12 @@ def one_item(request, item_id):
     # # return HttpResponse(f"Вот оно: {item_id}")
     try:
         one_item = Item.objects.get(id=item_id)
+
     except ObjectDoesNotExist: 
         return render(request, "error.html", {'errors': [f"Товар с id={item_id} не найден!"]})
     else:
-        context = {"item": one_item}
+        item_colors = []
+        if one_item.colors.exists():
+            item_colors = one_item.colors.all()
+        context = {"item": one_item, "colors":item_colors}
         return render(request, "item_page.html", context)

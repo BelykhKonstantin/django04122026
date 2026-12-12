@@ -17,6 +17,8 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path
 from MainApp import views
+from django.conf import settings
+from django.conf.urls.static import static
 
 
 
@@ -27,5 +29,5 @@ urlpatterns = [
     path("about", views.about_author, name ="about-author"),    
     path("items/<int:item_id>", views.one_item, name ="one-item"),
     path("items", views.item_list, name ="item-list")          
-]
+] + static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)
 

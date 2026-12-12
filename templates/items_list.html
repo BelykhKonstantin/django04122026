@@ -1,21 +1,26 @@
 
 {% extends 'base.html' %}
 
+{% load static %}
+
 {%block title%}
     Item List
 {% endblock %}
 
-{% block style %}
-    {# Это общая css для всех страниц #}
+{% comment %} {% block style %}
+ {# Это общая css для всех страниц #}
     .boxed {
         border: 1px solid blue;
         padding: 20px;
         display: inline-block;
         gap: 50px;
-    }
-{% endblock %}
+
+{% endblock %} 
+{% endcomment %}
 
 {% block content %}
+
+    <img width="50px" src="{% static "images/django.svg"%}" alt="my_image">
     <h1>"Каталог товаров"</h1>
 
     {% for item in items %}
@@ -23,6 +28,8 @@
         <a href="/items/{{item.id}}"> {{item.name}} - {{item.brand}} - {{item.count}} шт. </a>
 
         <p>Описание товара: {{item.description}}  </p>
+
+
     </div>
     {% endfor %}
 {% endblock %}

@@ -1,9 +1,13 @@
 
 {% extends 'base.html' %}
-
+{% load static %}
 {%block title%}
     One Item
 {% endblock %}
+
+{%block style%}
+    <link rel="stylesheet" href="{% static "css/color.css" %}">
+{%endblock style%}
 
 {% block content %}
     <h1>"Карточка товара"</h1>
@@ -14,6 +18,15 @@
     {% else %}
 
         Количество: {{item.count}}
-        
+        <p>Доступные цвета:
+        {% for color in colors %}
+            <div class="box-grid">
+                <div class="color-box" style="background-color: {{ color.name }}">
+                    <span class="span-box-name" >{{ color.name }}</span>
+                </div>
+            </div>
+        {% endfor %}
+
+        </p>
     {% endif %}
 {% endblock %}
