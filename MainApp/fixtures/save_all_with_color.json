@@ -14,7 +14,7 @@
         }
     },
     {
-        "model": "MainApp.item",
+        "model": "MainApp.item", 
         "pk": 1,
         "fields": {
             "name": "Кроссовки",
