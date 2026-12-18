@@ -49,6 +49,7 @@
 .boxed {
     border: 1px solid blue;
     padding: 20px;
+    margin: 200px;
     display: inline-block;
     gap: 50px;
 } 
